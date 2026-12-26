@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Your life in data</title>
+<meta name="description" content="Enter a birthday and see a life as an interactive data story: laps around the sun, heartbeats, starlight and a changing world.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;900&family=Red+Hat+Text:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band hero">
+  <div>
+    <p class="name">Your life in data</p>
+    <h1 id="headline">See how far you’ve travelled around the sun</h1>
+    <form id="form" novalidate>
+      <label for="dob">Your birthday</label>
+      <div class="row"><input id="dob" type="date" required aria-describedby="note"><button>Show my life</button></div>
+      <p id="note" role="status">Showing an example life. Your date stays in this browser tab.</p>
+    </form>
+  </div>
+  <figure>
+    <svg id="spiral" viewBox="0 0 600 600" role="img" aria-labelledby="spiral-text"></svg>
+    <figcaption id="spiral-text"></figcaption>
+  </figure>
+</header>
+<main>
+  <section class="band sun">
+    <h2>While you were busy living</h2>
+    <dl id="counts"></dl>
+    <p class="small">Counted live from midnight on your birthday. Estimates use averages of 75 heartbeats and 15 breaths a minute, 8 hours of sleep a night, and Earth’s mean orbital speed of 29.78 km/s.</p>
+  </section>
+  <section class="band">
+    <h2 id="star-title"></h2>
+    <p id="star-text" class="lead"></p>
+    <div id="stars"></div>
+    <p class="small">Distances are approximate, in light-years.</p>
+  </section>
+  <section class="band sky">
+    <h2>The world changed around you</h2>
+    <div id="charts"></div>
+    <p class="small">Red marks your lifetime. Sources: <a href="https://data.worldbank.org/">World Bank</a> (population, life expectancy, internet use) and <a href="https://gml.noaa.gov/ccgg/trends/">NOAA</a> (CO₂ at Mauna Loa).</p>
+    <details><summary>See the numbers as a table</summary><div class="scroll"><table id="table"></table></div></details>
+  </section>
+  <section class="band two">
+    <div><h2>Birthdays nobody told you about</h2><ol id="milestones"></ol></div>
+    <div><h2>Your age on other planets</h2><ul id="planets"></ul></div>
+  </section>
+  <section class="band sky two share">
+    <div>
+      <h2>Show someone your spiral</h2>
+      <p class="lead">The card shows your totals, not your birthday. Right-click it, or press and hold on a phone, to save the image.</p>
+      <button id="copy" type="button">Copy as text</button>
+      <p id="copied" role="status"></p>
+    </div>
+    <img id="card" alt="">
+  </section>
+</main>
+<script src="data.js"></script>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

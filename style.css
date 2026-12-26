@@ -1,0 +1,76 @@
+:root{color-scheme:light dark;
+  --bg:light-dark(#fff,#0b1626);--ink:light-dark(#12203a,#eef5fc);--soft:light-dark(#4c5b75,#a9b9cf);
+  --sky:light-dark(#a9d6f7,#15304c);--line:light-dark(#8193ad,#6f86a3);--rule:light-dark(#d5dee9,#2b405a);--red:light-dark(#d0361d,#ff6a50)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.name,.big{font-family:"Red Hat Display",system-ui,sans-serif;font-weight:900;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:24px}
+p{margin:0}a{color:inherit}ol,ul{list-style:none;margin:0;padding:0}
+.band{padding:clamp(40px,6vw,80px) max(16px,5vw,calc(50vw - 620px))}
+.sky,.hero{background:var(--sky)}
+.sun{background:#d0361d;color:#fff}
+.lead{max-width:60ch;margin-bottom:24px}
+.small{font-size:14px;margin-top:24px;max-width:80ch}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center;padding-block:28px}
+.name{font-size:19px;margin-bottom:28px}
+form{margin-top:28px}
+label{display:block;font-weight:600;margin-bottom:6px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+input,button{font:600 17px "Red Hat Text",system-ui,sans-serif;min-height:48px;padding:0 16px;border-radius:8px;border:2px solid var(--ink)}
+input{background:var(--bg);color:var(--ink);flex:1 1 170px;max-width:230px}
+button{background:var(--ink);color:var(--bg);cursor:pointer}
+button:hover{background:var(--red);border-color:var(--red)}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+form p{font-size:15px;margin-top:10px}
+form p.error{font-weight:600}
+figure{margin:0}
+#spiral{display:block;width:100%;max-height:78vh}
+figcaption{text-align:center;font-size:15px}
+#path{fill:none;stroke:var(--ink);stroke-linecap:round}
+.go #path{stroke-dasharray:1;animation:draw 2.6s ease-in-out both}
+.go .earth{animation:pop .4s 2.4s both}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes pop{from{opacity:0}}
+#counts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:32px 24px;margin:0}
+#counts div{display:flex;flex-direction:column-reverse;justify-content:flex-end;grid-column:span 2}
+#counts div:nth-child(-n+2){grid-column:span 3}
+#counts dd{margin:0;font-size:clamp(22px,3vw,36px);font-variant-numeric:tabular-nums}
+#counts div:nth-child(-n+2) dd{font-size:clamp(28px,5vw,60px)}
+.track{position:relative;height:18px;border-radius:9px;background:var(--rule)}
+.track i{position:absolute;inset:0 auto 0 0;background:#d0361d;border-radius:9px}
+#stars li{display:grid;grid-template-columns:130px minmax(0,1fr) 9em;gap:14px;align-items:center;padding:7px 0}
+#stars li.far{color:var(--soft)}#stars li.far i{background:var(--line)}
+#stars li.match{font-weight:600}
+#stars span:last-child{font-size:15px;white-space:nowrap;text-align:right}
+#charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 48px}
+#charts h3{font-size:17px;margin:0}
+#charts .big{font-size:clamp(24px,3vw,34px);margin:4px 0}
+#charts svg{display:block;width:100%;height:170px;touch-action:pan-y}
+#charts text{font-size:13px;fill:var(--ink)}
+.tip{font-size:15px;min-height:1.55em}
+details{margin-top:20px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.scroll{overflow:auto;max-height:360px}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}
+#milestones li,#planets li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid var(--rule)}
+#milestones li span:last-child,#planets li span:last-child{text-align:right}
+#milestones .past{color:var(--soft)}
+#milestones .next{background:#d0361d;color:#fff;padding:16px;border-radius:8px;border:0;font-weight:600}
+#milestones .next+li{border:0}
+#planets b{display:block;font:900 26px/1.1 "Red Hat Display",system-ui,sans-serif}
+#planets li span:last-child{font-size:15px;color:var(--soft);align-self:end}
+.share{align-items:center}
+#card{width:100%;display:block;border-radius:12px}
+#copied{min-height:1.6em;margin-top:8px}
+@media(max-width:680px){
+  .hero,.two,#charts{grid-template-columns:minmax(0,1fr)}
+  .name{margin-bottom:18px}
+  #counts div,#counts div:nth-child(-n+2){grid-column:span 6}
+  #stars li{grid-template-columns:104px minmax(0,1fr) 7.5em;gap:10px;font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){.go #path,.go .earth{animation:none}}
